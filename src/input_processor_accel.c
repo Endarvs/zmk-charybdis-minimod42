@@ -518,6 +518,11 @@ static int accel_handle_event(const struct device *dev, struct input_event *even
                     k_work_submit(&auto_mouse_enable_work);
                     k_work_reschedule(&auto_mouse_disable_work, K_MSEC(AUTO_MOUSE_TIMEOUT_MS));
                 }
+            } else {
+                /* Подавление паразитных смещений курсора от вибрации клавиатуры/пробуждения при наборе текста */
+                data->remainders[idx] = 0;
+                event->value = 0;
+                return ZMK_INPUT_PROC_STOP;
             }
         }
     }
