@@ -1,45 +1,47 @@
 /*
  * Комбо-сочетания для Charybdis Mini MOD (42 клавиши: 3x6 + 3L/3R Thumbs)
  *
- * Вертикальные комбо (нажимаются одним пальцем в стык, без require-prior-idle-ms):
- *   — + ]  (00 + 12) -> Esc     (левый мизинец: — + щ)
- *   [ + '  (11 + 23) -> Tab     (правый мизинец: ъ + ё)
- *   T + G  (05 + 17) -> lang_ru (левый указательный: х + б -> Alt+Shift+3)
- *   Y + H  (06 + 18) -> lang_en (правый указательный: ф + ь -> Alt+Shift+2)
+ * Диагональные комбо в зоне одного пальца (в обычной печати нажимаются одним пальцем
+ * последовательно -> 0% роллов; для комбо подключается соседний палец -> без require-prior-idle-ms
+ * и с увеличенным окном timeout-ms для 100% надёжного срабатывания при рассинхроне нажатий):
+ *   Q + ]  (01 + 12) -> Esc     (Ц + Щ)
+ *   P + '  (10 + 23) -> Tab     (Э + Ё)
+ *   R + G  (04 + 17) -> lang_ru (Г + Б -> Alt+Shift+3)
+ *   U + H  (07 + 18) -> lang_en (П + Ь -> Alt+Shift+2)
  */
 
 / {
     combos {
         compatible = "zmk,combos";
 
-        /* — + ] (0 + 12) -> Esc */
+        /* Q + ] / Ц + Щ (1 + 12) -> Esc */
         combo_esc {
-            timeout-ms = <55>;
-            key-positions = <0 12>;
+            timeout-ms = <85>;
+            key-positions = <1 12>;
             bindings = <&kp ESC>;
             layers = <0 1 2 3 6 7 8 9 10>;
         };
 
-        /* [ + ' (11 + 23) -> Tab */
+        /* P + ' / Э + Ё (10 + 23) -> Tab */
         combo_tab {
-            timeout-ms = <55>;
-            key-positions = <11 23>;
+            timeout-ms = <85>;
+            key-positions = <10 23>;
             bindings = <&kp TAB>;
             layers = <0 1 2 3 6 7 8 9 10>;
         };
 
-        /* T + G / Х + Б (5 + 17) -> Alt+Shift+3 (Русский RU в Windows) */
+        /* R + G / Г + Б (4 + 17) -> Alt+Shift+3 (Русский RU в Windows) */
         combo_lsa3_ru {
-            timeout-ms = <40>;
-            key-positions = <5 17>;
+            timeout-ms = <75>;
+            key-positions = <4 17>;
             bindings = <&lang_ru>;
             layers = <0 1 2 3 6 7 8 9 10>;
         };
 
-        /* Y + H / Ф + Ь (6 + 18) -> Alt+Shift+2 (Английский EN в Windows) */
+        /* U + H / П + Ь (7 + 18) -> Alt+Shift+2 (Английский EN в Windows) */
         combo_lsa2_en {
-            timeout-ms = <40>;
-            key-positions = <6 18>;
+            timeout-ms = <75>;
+            key-positions = <7 18>;
             bindings = <&lang_en>;
             layers = <0 1 2 3 6 7 8 9 10>;
         };
