@@ -1,51 +1,47 @@
 /*
  * Комбо-сочетания для Charybdis Mini MOD (42 клавиши: 3x6 + 3L/3R Thumbs)
  *
- * Точные комбо:
- *   W + E (02 + 03) -> Esc (с защитой от роллов require-prior-idle-ms = 150)
- *   S + D (14 + 15) -> Tab (с защитой от роллов require-prior-idle-ms = 150)
- *   U + I (07 + 08) -> lang_en (Alt+Shift+2 в Windows)
- *   J + K (19 + 20) -> lang_ru (Alt+Shift+3 в Windows)
+ * Вертикальные комбо (нажимаются одним пальцем в стык, без require-prior-idle-ms):
+ *   — + ]  (00 + 12) -> Esc     (левый мизинец: — + щ)
+ *   [ + '  (11 + 23) -> Tab     (правый мизинец: ъ + ё)
+ *   T + G  (05 + 17) -> lang_ru (левый указательный: х + б -> Alt+Shift+3)
+ *   Y + H  (06 + 18) -> lang_en (правый указательный: ф + ь -> Alt+Shift+2)
  */
 
 / {
     combos {
         compatible = "zmk,combos";
 
-        /* W + E (2 + 3) -> Esc */
+        /* — + ] (0 + 12) -> Esc */
         combo_esc {
-            timeout-ms = <45>;
-            key-positions = <2 3>;
+            timeout-ms = <55>;
+            key-positions = <0 12>;
             bindings = <&kp ESC>;
-            require-prior-idle-ms = <150>;
-            layers = <0 1 2 3>;
+            layers = <0 1 2 3 6 7 8 9 10>;
         };
 
-        /* S + D (14 + 15) -> Tab */
+        /* [ + ' (11 + 23) -> Tab */
         combo_tab {
-            timeout-ms = <45>;
-            key-positions = <14 15>;
+            timeout-ms = <55>;
+            key-positions = <11 23>;
             bindings = <&kp TAB>;
-            require-prior-idle-ms = <150>;
-            layers = <0 1 2 3>;
+            layers = <0 1 2 3 6 7 8 9 10>;
         };
 
-        /* U + I (7 + 8) -> Alt+Shift+2 (Английский EN в Windows) */
-        combo_lsa2_en {
-            timeout-ms = <50>;
-            key-positions = <7 8>;
-            bindings = <&lang_en>;
-            require-prior-idle-ms = <150>;
-            layers = <0 1 2 3>;
-        };
-
-        /* J + K (19 + 20) -> Alt+Shift+3 (Русский RU в Windows) */
+        /* T + G / Х + Б (5 + 17) -> Alt+Shift+3 (Русский RU в Windows) */
         combo_lsa3_ru {
-            timeout-ms = <50>;
-            key-positions = <19 20>;
+            timeout-ms = <40>;
+            key-positions = <5 17>;
             bindings = <&lang_ru>;
-            require-prior-idle-ms = <150>;
-            layers = <0 1 2 3>;
+            layers = <0 1 2 3 6 7 8 9 10>;
+        };
+
+        /* Y + H / Ф + Ь (6 + 18) -> Alt+Shift+2 (Английский EN в Windows) */
+        combo_lsa2_en {
+            timeout-ms = <40>;
+            key-positions = <6 18>;
+            bindings = <&lang_en>;
+            layers = <0 1 2 3 6 7 8 9 10>;
         };
     };
 };

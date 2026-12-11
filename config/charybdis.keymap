@@ -92,14 +92,14 @@
             >;
         };
 
-        /* ── 4: GAME — Чистый игровой слой (из Foostan Corne.vil Layer 4) ── */
+        /* ── 4: GAME — Чистый игровой слой ── */
         game_layer {
             display-name = "Game";
             bindings = <
-                &kp N1     &kp N2     &kp N3  &kp N4  &kp N5  &kp N6      &none  &none  &none  &none  &none   &none
-                &kp TAB    &kp LSHFT  &kp Q   &kp W   &kp E   &kp R       &none  &none  &none  &none  &none   &none
-                &kp GRAVE  &kp LCTRL  &kp A   &kp S   &kp D   &kp F       &none  &none  &none  &none  &tog 4  &none
-                                              &kp RET &kp LALT &kp SPACE  &none  &none  &none
+                &kp N1     &kp N2     &kp N3  &kp N4  &kp N5  &kp N6       &kp ESC  &none  &none  &none         &none         &to 0
+                &kp TAB    &kp LSHFT  &kp Q   &kp W   &kp E   &kp R        &none    &none  &none  &none         &none         &kp LA(PG_UP)
+                &kp GRAVE  &kp LCTRL  &kp A   &kp S   &kp D   &kp F        &kp P    &none  &none  &kp C_VOL_DN  &kp C_VOL_UP  &kp LA(PG_DN)
+                                              &kp LALT &kp SPACE &kp RET   &none    &none  &none
             >;
         };
 
