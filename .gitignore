@@ -19,9 +19,14 @@ firmware/
 # Original factory UF2 archive (kept locally for reference)
 miniMOD36-studio.zip
 
-# OS / IDE files
+# OS / IDE / Python / Helper runtime files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 __pycache__/
+*.pyc
+*.sqlite
+*.db
+charybdis-helper/config.json
+charybdis-helper/battery_history.sqlite

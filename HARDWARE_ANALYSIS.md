@@ -79,7 +79,7 @@ map = <
     invert-x;
     invert-y;
     ```
-  - Заводское разрешение: `1200 CPI` (в нашей конфигурации по умолчанию установлено более плавное `800 CPI`, при желании меняется одной цифрой в `boards/shields/charybdis/charybdis_pmw3610.dtsi`).
+  - Заводское разрешение: `1200 CPI`. В нашей актуальной прошивке сенсор переведён на максимальное аппаратное разрешение **`3200 CPI`** (`boards/shields/charybdis/charybdis_pmw3610.dtsi`), а итоговая чувствительность (`0.10x..5.00x`) и нелинейная акселерация $V^2$ вычисляются «на лету» на Central в `src/input_processor_accel.c` без потери точности микроперемещений. Флаг `force-awake` намеренно отключён (сенсор аппаратно просыпается по прерыванию движения `P0.06`), что исключает срыв burst-автомата чипа после выхода из `IDLE` и снижает энергопотребление.
 
 ### 3.4. Периферия питания, батареи, RGB и энкодеров
 - **RGB-подсветка (`ws2812@0` на `&spi3` / `0x4002F000`, обе половины)**:
@@ -101,6 +101,6 @@ map = <
 При переносе оборудования на актуальную ветку ZMK `main` (Zephyr 4.1) выполнены все обязательные миграции:
 1. **Hardware Model v2 (HWMv2)**: устаревшее имя платы `nice_nano_v2` заменено на квалифицированное имя варианта **`nice_nano//zmk`** (и **`xiao_ble//zmk`** для компактного донгла Seeed XIAO BLE).
 2. **NFC-пины в Devicetree**: удалённый в Zephyr 4.1 символ `CONFIG_NFCT_PINS_AS_GPIOS=y` заменён на `&uicr { nfct-pins-as-gpios; };`.
-3. **Подсистема указателя ZMK Pointing**: устаревший `CONFIG_ZMK_MOUSE=y` заменён на `CONFIG_ZMK_POINTING=y` + аппаратно ускоренный плавный скроллинг `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` + процессоры ввода (`&zip_temp_layer`, `&zip_xy_scaler`, `&zip_xy_to_scroll_mapper`, `&zip_scroll_transform`).
+3. **Подсистема указателя ZMK Pointing и мост Charybdis Helper**: устаревший `CONFIG_ZMK_MOUSE=y` заменён на `CONFIG_ZMK_POINTING=y` + аппаратно ускоренный плавный скроллинг `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` + единый кастомный процессор указателя `&pointer_accel` (`src/input_processor_accel.c`: масштабирование, кривая $V^2$, Auto-Mouse с `typing_guard`, 2D-скролл, Snipe, Hardware Mute) и второй USB CDC-ACM порт (`src/helper_bridge.c`) с сохранением параметров в Zephyr NVS (`charybdis/rt`).
 4. **Драйвер ленты WS2812**: удалён устаревший `CONFIG_WS2812_STRIP=y` (теперь выбирается автоматически через `chosen { zmk,underglow = &led_strip; };`).
 5. **Драйвер PMW3610 (`280Zo/zmk-pmw3610-driver`)**: используется актуальный `pixart,pmw3610-alt` с зарегистрированным `vendor-prefixes.txt` для Zephyr 4.1 и фильтрацией первых 3 пакетов после пробуждения (устраняет скачок курсора при выходе из сна).
